@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fitbit Lifetime Stats Viewer</title>
+  <meta name="description" content="A simple app that connects to your Fitbit account to view lifetime totals like steps and floors." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a; /* slate-900 */
+      --panel:#111827; /* gray-900 */
+      --accent:#22d3ee; /* cyan-400 */
+      --accent-2:#a78bfa; /* violet-400 */
+      --text:#e5e7eb; /* gray-200 */
+      --muted:#94a3b8; /* slate-400 */
+      --border:#1f2937; /* gray-800 */
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(34,211,238,.15), transparent),
+                  radial-gradient(1000px 800px at 110% -20%, rgba(167,139,250,.15), transparent),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    header{
+      padding: 64px 24px 32px;
+      text-align:center;
+    }
+    .badge{ display:inline-block; padding:6px 10px; border:1px solid var(--border); border-radius:999px; color:var(--muted); font-size:12px; letter-spacing:.02em; }
+    h1{ font-size: clamp(28px, 5vw, 44px); margin:14px 0 12px; line-height:1.15; }
+    .lead{ max-width:820px; margin:0 auto; color:var(--muted); font-size: clamp(14px, 2.2vw, 18px); }
+    .cta{ margin-top:24px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .btn{
+      appearance:none; border:none; padding:12px 18px; border-radius:10px; cursor:pointer; font-weight:600;
+      color:#0b1220; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 20px rgba(34,211,238,.15), 0 6px 12px rgba(167,139,250,.15);
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      text-decoration:none; display:inline-flex; align-items:center; gap:10px;
+    }
+    .btn:hover{ transform: translateY(-1px); filter:brightness(1.05); }
+    .btn.secondary{ background:transparent; color:var(--text); border:1px solid var(--border); box-shadow:none; }
+
+    main{ padding: 18px 24px 64px; max-width:1050px; margin:0 auto; }
+    .grid{ display:grid; grid-template-columns: repeat(12, 1fr); gap:20px; }
+    .card{ grid-column: span 12; background: rgba(17,24,39,.65); backdrop-filter: blur(8px); border:1px solid var(--border); border-radius:16px; padding:22px; }
+    @media (min-width: 880px){ .card.half{ grid-column: span 6; } }
+    .card h2{ margin:0 0 8px; font-size:20px; }
+    .muted{ color:var(--muted); font-size:14px; }
+    footer{ padding:32px 24px 60px; text-align:center; color:var(--muted); }
+    footer a{ color:var(--text); text-decoration: none; border-bottom:1px dotted var(--border); }
+    code.inline{ background:#0b1020; padding:2px 6px; border-radius:6px; border:1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 90%; }
+    ul{ margin:10px 0 0 0; padding-left:18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">Personal Project / Fitbit API</div>
+    <h1>Fitbit Lifetime Stats Viewer</h1>
+    <p class="lead">A minimal companion site for an app that connects to your Fitbit account and shows lifetime totals like steps, floors, distance, and calories. This page exists to satisfy the Fitbit “Application Website URL” requirement and to explain what the app does.</p>
+    <div class="cta">
+      <a class="btn" href="#get-started">Get Started</a>
+      <a class="btn secondary" href="#privacy">Privacy</a>
+      <a class="btn secondary" href="#terms">Terms</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section class="card half" id="about">
+        <h2>What this app does</h2>
+        <p class="muted">After you sign in with Fitbit, the app makes a single, read‑only call to the Fitbit Web API to fetch lifetime activity totals. No write permissions are requested.</p>
+        <ul>
+          <li>Reads lifetime totals: steps, floors, distance, calories.</li>
+          <li>Uses OAuth 2.0 Authorization Code flow with user consent.</li>
+          <li>Tokens are stored securely on the device/server in real deployments.</li>
+        </ul>
+      </section>
+
+      <section class="card half" id="get-started">
+        <h2>Getting started (developer notes)</h2>
+        <p class="muted">To run locally, create a Fitbit app at <a href="https://dev.fitbit.com/apps" target="_blank" rel="noreferrer">dev.fitbit.com/apps</a> and configure your redirect URI (e.g., <code class="inline">http://localhost:5000/callback</code>).</p>
+        <ul>
+          <li>Scopes required: <code class="inline">activity</code> (and optionally <code class="inline">profile</code>).</li>
+          <li>Authorization URL base: <code class="inline">https://www.fitbit.com/oauth2/authorize</code></li>
+          <li>Token endpoint: <code class="inline">https://api.fitbit.com/oauth2/token</code></li>
+        </ul>
+      </section>
+
+      <section class="card" id="privacy">
+        <h2>Privacy Policy</h2>
+        <p class="muted">This personal project does not sell or share your Fitbit data. The app requests read‑only access to activity totals. If you use a hosted version, access tokens are stored only as long as needed to fetch your data and are not shared with third parties. You can disconnect access at any time by removing the application from your Fitbit account settings.</p>
+      </section>
+
+      <section class="card" id="terms">
+        <h2>Terms of Use</h2>
+        <p class="muted">Use this app at your own discretion. There is no warranty of any kind. By using the app, you consent to the app accessing your Fitbit data strictly for the stated purpose of displaying your activity totals.</p>
+      </section>
+
+      <section class="card" id="contact">
+        <h2>Contact</h2>
+        <p class="muted">Questions or issues? Open an issue on the GitHub repository associated with this project.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div>Fitbit is a trademark of Fitbit LLC and/or its affiliates. This project is not affiliated with or endorsed by Fitbit.</div>
+  </footer>
+</body>
+</html>
